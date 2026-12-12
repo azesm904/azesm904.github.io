@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>azesm904 — Windows Utilities & Modding Tools</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --title: #f0f6fc;
+            --accent: #2ea043;
+            --accent-hover: #3fb950;
+            --muted: #8b949e;
+            --badge-bg: #21262d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container { max-width: 960px; margin: 0 auto; }
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        header h1 { color: var(--title); font-size: 2.2rem; margin-bottom: 8px; }
+        header p { color: var(--muted); font-size: 1.05rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 24px;
+        }
+        @media (max-width: 500px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .card:hover { border-color: #58a6ff; }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .card h2 { color: var(--title); font-size: 1.35rem; }
+        .badge {
+            background: var(--badge-bg);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.78rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .card p { font-size: 0.95rem; margin-bottom: 16px; color: var(--text); }
+        .features {
+            list-style: none;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        .features li { margin-bottom: 6px; padding-left: 16px; position: relative; }
+        .features li::before { content: "•"; position: absolute; left: 0; color: #58a6ff; }
+        .meta {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .actions { display: flex; gap: 10px; }
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            transition: background 0.2s;
+        }
+        .btn-primary { background: var(--accent); color: #fff; flex: 1; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary {
+            background: var(--badge-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { border-color: var(--muted); }
+        .btn-disabled {
+            background: var(--badge-bg);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            cursor: default;
+            flex: 1;
+        }
+        footer {
+            text-align: center;
+            margin-top: 56px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+        footer a { color: #58a6ff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>azesm904 Software</h1>
+            <p>Lightweight, portable Windows utilities &amp; modding tools</p>
+        </header>
+
+        <main class="grid">
+            <!-- HODOR Visual -->
+            <article class="card">
+                <div>
+                    <div class="card-header">
+                        <h2>HODOR Visual</h2>
+                        <span class="badge">v1.2.5.1</span>
+                    </div>
+                    <p>GUI wrapper and 3D model viewer for Gearbox Software's console utilities (<code>HODOR</code> &amp; <code>RODOH</code>) for <em>Homeworld Remastered Collection</em>.</p>
+                    <ul class="features">
+                        <li>Convert models without command-line parameters</li>
+                        <li>3D preview for <code>.OBJ</code> models with textures</li>
+                        <li>Solid, Wireframe &amp; Overlay modes + PNG export</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="meta">Windows 7–11 (x86/x64) • Portable • Freeware</div>
+                    <div class="actions">
+                        <a href="https://github.com" class="btn btn-primary">Download ZIP</a>
+                        <a href="https://github.com" class="btn btn-secondary">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- HCRush -->
+            <article class="card">
+                <div>
+                    <div class="card-header">
+                        <h2>HCRush</h2>
+                        <span class="badge">Utility</span>
+                    </div>
+                    <p>Compact Windows utility designed for quick, distraction-free workflow optimization and system tasks.</p>
+                    <ul class="features">
+                        <li>Fast startup with minimal system footprint</li>
+                        <li>No installation required (Portable)</li>
+                        <li>Clean, straightforward interface</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="meta">Windows 7–11 (x86/x64) • Portable • Freeware</div>
+                    <div class="actions">
+                        <span class="btn btn-disabled">Release Coming Soon</span>
+                        <a href="https://github.com" class="btn btn-secondary">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Traybox -->
+            <article class="card">
+                <div>
+                    <div class="card-header">
+                        <h2>Traybox</h2>
+                        <span class="badge">Desktop Tool</span>
+                    </div>
+                    <p>Lightweight system tray organizer and quick-access launcher for keeping your Windows workspace tidy.</p>
+                    <ul class="features">
+                        <li>Instant access from the Windows notification area</li>
+                        <li>Low memory usage in background mode</li>
+                        <li>Portable single-folder deployment</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="meta">Windows 7–11 (x86/x64) • Portable • Freeware</div>
+                    <div class="actions">
+                        <span class="btn btn-disabled">Release Coming Soon</span>
+                        <a href="https://github.com" class="btn btn-secondary">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CalendarWgt3D -->
+            <article class="card">
+                <div>
+                    <div class="card-header">
+                        <h2>CalendarWgt3D</h2>
+                        <span class="badge">Desktop Widget</span>
+                    </div>
+                    <p>3D desktop calendar widget bringing clean visual date tracking directly to your Windows desktop.</p>
+                    <ul class="features">
+                        <li>Hardware-accelerated 3D visual presentation</li>
+                        <li>Lightweight and unobtrusive desktop placement</li>
+                        <li>Portable executable with zero registry clutter</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="meta">Windows 7–11 (x86/x64) • Portable • Freeware</div>
+                    <div class="actions">
+                        <span class="btn btn-disabled">Release Coming Soon</span>
+                        <a href="https://github.com" class="btn btn-secondary">GitHub</a>
+                    </div>
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            <p>© 2026 <a href="https://github.com">azesm904</a> • All tools are freeware and portable.</p>
+        </footer>
+    </div>
+</body>
+</html>
