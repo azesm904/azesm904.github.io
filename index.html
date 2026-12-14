@@ -3,17 +3,56 @@
 <head>
 	<meta charset="UTF-8">
   	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  	<title>azesm904 — Windows Utilities & Modding Tools</title>
-  	<!-- *.css included files -->
+  	<title>azesm904 — Programs and utilities for Windows</title>
   	<link rel="stylesheet" type="text/css" href="css/common.css">
   	<script language="javascript" type="text/javascript" src="js/main.js" defer></script>
 </head>
 <body>
 	<div class="container">
 		<header>
-    	<h1>azesm904 Software</h1>
-      <p>Utilities for Windows and tools for modding</p>
-    </header>
+			<div class="hero-terminal">C:\Users\win32-64&gt;<span class="cursor">_</span></div>
+	
+			<!-- Слой Z-1: Изометрический тессеракт в перспективе -->
+			<svg class="hero-tesseract" viewBox="0 0 400 400" aria-hidden="true">
+				<g class="tesseract-edges">
+					<!-- Соединительные рёбра между внешним и внутренним кубами (4-е измерение) -->
+					<line x1="200" y1="36"  x2="200" y2="112" />
+					<line x1="342" y1="118" x2="276" y2="156" />
+					<line x1="342" y1="282" x2="276" y2="244" />
+					<line x1="200" y1="364" x2="200" y2="288" />
+					<line x1="58"  y1="282" x2="124" y2="244" />
+					<line x1="58"  y1="118" x2="124" y2="156" />
+			
+					<!-- Внутренние невидимые/дальние рёбра перспективной проекции -->
+					<line x1="200" y1="36"  x2="200" y2="200" stroke-dasharray="3 5" />
+					<line x1="58"  y1="282" x2="200" y2="200" stroke-dasharray="3 5" />
+					<line x1="342" y1="282" x2="200" y2="200" stroke-dasharray="3 5" />
+					<line x1="200" y1="200" x2="200" y2="288" stroke-dasharray="3 5" />
+					<line x1="200" y1="200" x2="124" y2="156" stroke-dasharray="3 5" />
+					<line x1="200" y1="200" x2="276" y2="156" stroke-dasharray="3 5" />
+
+					<!-- Передние рёбра внешнего и внутреннего кубов -->
+					<polyline points="58,118 200,200 342,118" />
+					<line x1="200" y1="200" x2="200" y2="364" />
+					<polyline points="124,156 200,200 276,156" />
+					<line x1="200" y1="200" x2="200" y2="288" />
+				</g>
+
+				<!-- Базовый статичный каркас внешнего и внутреннего контуров -->
+				<polygon class="tesseract-base" points="200,36 342,118 342,282 200,364 58,282 58,118" />
+				<polygon class="tesseract-base" points="200,112 276,156 276,244 200,288 124,244 124,156" />
+
+				<!-- Линия 1: Длинный импульс по внешнему контуру (периметр = 984) -->
+				<polygon class="tesseract-pulse-outer" points="200,36 342,118 342,282 200,364 58,282 58,118" pathLength="984" />
+
+				<!-- Линия 2: Короткий импульс по внутреннему контуру (периметр = 528) -->
+				<polygon class="tesseract-pulse-inner" points="200,112 276,156 276,244 200,288 124,244 124,156" pathLength="528" />
+			</svg>
+
+			<h1>azesm904 Software</h1>
+			<p>Programs and utilities for Windows</p>
+		</header>
+
 
     <main class="grid">
     	<!-- ==================== КАРТОЧКА 1: HODOR Visual ==================== -->
@@ -25,10 +64,10 @@
 					</div>
 					<p>GUI wrapper and 3D model viewer for Gearbox Software's console utilities (<code>HODOR</code> &amp; <code>RODOH</code>) for <em>Homeworld Remastered Collection</em>.</p>
           
-					<!-- Блок слайд-шоу: просто добавляй сюда теги <img> -->
+					<!-- Блок слайд-шоу -->
 					<div class="slideshow">
 						<img src="images/HODORVisual/Preview10.png" alt="Render mode: Solid/Wireframe/Wireframe Overlay" class="slide-img active">
-            <img src="images/HODORVisual/Preview11.png" alt="Main menu items" class="slide-img">
+						<img src="images/HODORVisual/Preview11.png" alt="Main menu items" class="slide-img">
 						<img src="images/HODORVisual/Preview12.png" alt="Custom old hod model" class="slide-img">
 						<img src="images/HODORVisual/Preview13.png" alt="Custom old hod model" class="slide-img">
 						<img src="images/HODORVisual/Preview14.png" alt="Model loaded from an .OBJ file" class="slide-img">
@@ -58,7 +97,7 @@
           </div>
           <p>Image to Text Converter</p>
 
-          <!-- Слайд-шоу для HCRush (раскомментируй, когда появятся скриншоты): -->
+          <!-- Слайд-шоу для HCRush -->
           <div class="slideshow">
             <img src="images/HCRush/HCRush v.1.0.3.2-Copy-Paste.png" alt="Copy-Paste" class="slide-img active">
             <img src="images/HCRush/HCRush v.1.0.3.2-Cut.png" alt="Capture a portion of the screen" class="slide-img">
@@ -89,7 +128,7 @@
           </div>
           <p>A compact utility for Windows that brings together a range of options for quick access directly from the system tray.</p>
 
-          <!-- Слайд-шоу для Traybox (раскомментируй, когда появятся скриншоты): -->
+          <!-- Слайд-шоу для Traybox -->
           <div class="slideshow">
             <img src="images/Traybox/Preview10.png" alt="" class="slide-img active">
             <img src="images/Traybox/Preview11.png" alt="" class="slide-img">
@@ -124,7 +163,7 @@
           </div>
           <p>An interactive wall calendar widget for Windows.</p>
 
-          <!-- Слайд-шоу для CalendarWgt3D (раскомментируй, когда появятся скриншоты): -->
+          <!-- Слайд-шоу для CalendarWgt3D -->
           <div class="slideshow">
             <img src="images/CalendarWgt3D/Preview01.png" alt="" class="slide-img active">
             <img src="images/CalendarWgt3D/Preview02.png" alt="" class="slide-img">
