@@ -1,230 +1,822 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>azesm904 — Windows Utilities & Modding Tools</title>
-    <style>
-        :root {
-            --bg: #0d1117;
-            --card-bg: #161b22;
-            --border: #30363d;
-            --text: #c9d1d9;
-            --title: #f0f6fc;
-            --accent: #2ea043;
-            --accent-hover: #3fb950;
-            --muted: #8b949e;
-            --badge-bg: #21262d;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            padding: 40px 20px;
-        }
-        .container { max-width: 960px; margin: 0 auto; }
-        header {
-            text-align: center;
-            margin-bottom: 48px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid var(--border);
-        }
-        header h1 { color: var(--title); font-size: 2.2rem; margin-bottom: 8px; }
-        header p { color: var(--muted); font-size: 1.05rem; }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-            gap: 24px;
-        }
-        @media (max-width: 500px) {
-            .grid { grid-template-columns: 1fr; }
-        }
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: border-color 0.2s;
-        }
-        .card:hover { border-color: #58a6ff; }
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .card h2 { color: var(--title); font-size: 1.35rem; }
-        .badge {
-            background: var(--badge-bg);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 0.78rem;
-            padding: 3px 8px;
-            border-radius: 6px;
-        }
-        .card p { font-size: 0.95rem; margin-bottom: 16px; color: var(--text); }
-        .features {
-            list-style: none;
-            margin-bottom: 20px;
-            font-size: 0.88rem;
-            color: var(--muted);
-        }
-        .features li { margin-bottom: 6px; padding-left: 16px; position: relative; }
-        .features li::before { content: "•"; position: absolute; left: 0; color: #58a6ff; }
-        .meta {
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 16px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-        }
-        .actions { display: flex; gap: 10px; }
-        .btn {
-            display: inline-block;
-            text-decoration: none;
-            padding: 9px 16px;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-align: center;
-            transition: background 0.2s;
-        }
-        .btn-primary { background: var(--accent); color: #fff; flex: 1; }
-        .btn-primary:hover { background: var(--accent-hover); }
-        .btn-secondary {
-            background: var(--badge-bg);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-        .btn-secondary:hover { border-color: var(--muted); }
-        .btn-disabled {
-            background: var(--badge-bg);
-            color: var(--muted);
-            border: 1px solid var(--border);
-            cursor: default;
-            flex: 1;
-        }
-        footer {
-            text-align: center;
-            margin-top: 56px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 0.88rem;
-        }
-        footer a { color: #58a6ff; text-decoration: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>azesm904 — Windows Utilities & Modding Tools</title>
+  <style>
+    /* Основные цветовые переменные в стиле GitHub Dark */
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --title: #f0f6fc;
+      --accent: #2ea043;
+      --accent-hover: #3fb950;
+      --muted: #8b949e;
+      --badge-bg: #21262d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 24px; /* Отступы страницы от краев окна браузера */
+    }
+
+    /* Контейнер на всю доступную ширину */
+    .container { 
+      width: 100%; 
+      max-width: 1400px; /* Ограничение для сверхшироких мониторов */
+      margin: 0 auto; 
+    }
+
+    /* Шапка сайта */
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { color: var(--title); font-size: 2.2rem; margin-bottom: 8px; }
+    header p { color: var(--muted); font-size: 1.05rem; }
+
+    /* Сетка карточек: строго одна колонка (друг под другом) на всю ширину */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    /* Оформление карточки программы */
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #58a6ff; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .card h2 { color: var(--title); font-size: 1.45rem; }
+
+    .badge {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card p { font-size: 0.98rem; margin-bottom: 16px; color: var(--text); }
+
+    /* Список особенностей программы */
+    .features {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .features li { margin-bottom: 6px; padding-left: 16px; position: relative; }
+    .features li::before { content: "•"; position: absolute; left: 0; color: #58a6ff; }
+
+    /* Системные требования и лицензия */
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Кнопки действий */
+    .actions { display: flex; gap: 10px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; flex: 1; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--badge-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--muted); }
+    .btn-disabled {
+      background: var(--badge-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: default;
+      flex: 1;
+    }
+
+    /* Подвал сайта */
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: #58a6ff; text-decoration: none; }
+
+    /* =========================================
+       СТИЛИ СЛАЙД-ШОУ И МАСШТАБИРОВАНИЯ КАРТИНОК
+       ========================================= */
+    .slideshow {
+      position: relative;
+      width: 100%;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      padding: 12px 0;          /* Боковые отступы убираем, чтобы лента слайдов шла от края до края */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;         /* Скрываем соседние слайды за пределами рамки */
+      touch-action: pan-y;
+    }
+
+    /* Горизонтальная лента со всеми слайдами */
+    .slides-track {
+      display: flex;
+      width: 100%;
+      /* ЗДЕСЬ РЕГУЛИРУЕТСЯ ПЛАВНОСТЬ И СКОРОСТЬ СДВИГА (0.45s) */
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Ячейка одного слайда: фиксированная высота предотвращает прыжки карточки */
+    .slide-item {
+      flex: 0 0 100%;           /* Каждый слайд занимает ровно 100% ширины рамки */
+      width: 100%;
+      height: 480px;            /* ФИКСИРОВАННАЯ ВЫСОТА РАМКИ (можно изменить под себя) */
+      padding: 0 16px;          /* Небольшой отступ от краев рамки */
+      display: flex;
+      align-items: center;      /* Вертикальное центрирование */
+      justify-content: center;  /* Горизонтальное центрирование */
+    }
+
+    /* На мобильных экранах уменьшаем высоту рамки, чтобы не занимала весь экран */
+    @media (max-width: 600px) {
+      .slide-item {
+        height: 280px;
+      }
+    }
+
+    .slide-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;      /* Картинка вписывается целиком без обрезки */
+      border-radius: 4px;
+      cursor: zoom-in;
+      transition: opacity 0.2s;
+    }
+    .slide-img:hover {
+      opacity: 0.92;
+    }
+
+    /* Стрелки влево/вправо в карточке */
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(22, 27, 34, 0.85);
+      color: var(--title);
+      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+      user-select: none;
+      z-index: 2;
+    }
+    .slide-btn:hover {
+      background: var(--badge-bg);
+      border-color: #58a6ff;
+    }
+    .slide-btn.prev { left: 16px; }
+    .slide-btn.next { right: 16px; }
+
+    /* Точки-индикаторы под картинкой */
+    .slide-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      z-index: 2;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dot.active {
+      background: #58a6ff;
+      transform: scale(1.2);
+    }
+
+    /* =========================================
+       СТИЛИ ЛАЙТБОКСА (ПОЛНОЭКРАННЫЙ ПРОСМОТР)
+       ========================================= */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 4, 9, 0.94);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+      user-select: none;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      cursor: default;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: var(--title);
+      font-size: 2.4rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+      z-index: 10001;
+    }
+    .lightbox-close:hover {
+      opacity: 1;
+      color: #58a6ff;
+    }
+
+    /* Кнопки переключения слайдов внутри лайтбокса */
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(22, 27, 34, 0.85);
+      color: var(--title);
+      border: 1px solid var(--border);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+      z-index: 10001;
+    }
+    .lightbox-nav:hover {
+      background: var(--badge-bg);
+      border-color: #58a6ff;
+    }
+    .lightbox-nav.prev { left: 24px; }
+    .lightbox-nav.next { right: 24px; }
+    .lightbox-nav.hidden { display: none; }
+
+    /* Счетчик слайдов внизу лайтбокса */
+    .lightbox-counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: rgba(22, 27, 34, 0.8);
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+	
+	/* Подпись к скриншоту внутри карточки */
+    .slide-caption {
+      margin-top: 10px;
+      padding: 0 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1.4em; /* Резервируем высоту, чтобы карточка не прыгала */
+      transition: opacity 0.2s;
+    }
+
+    /* Подпись к скриншоту внутри лайтбокса */
+    .lightbox-caption {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 85vw;
+      color: var(--title);
+      font-size: 0.95rem;
+      text-align: center;
+      background: rgba(22, 27, 34, 0.85);
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>azesm904 Software</h1>
-            <p>Utilities for Windows and tools for modding</p>
-        </header>
+  <div class="container">
+    <header>
+      <h1>azesm904 Software</h1>
+      <p>Utilities for Windows and tools for modding</p>
+    </header>
 
-        <main class="grid">
-            <!-- HODOR Visual -->
-            <article class="card">
-                <div>
-                    <div class="card-header">
-                        <h2>HODOR Visual</h2>
-                        <span class="badge">v1.2.5.1</span>
-                    </div>
-                    <p>GUI wrapper and 3D model viewer for Gearbox Software's console utilities (<code>HODOR</code> &amp; <code>RODOH</code>) for <em>Homeworld Remastered Collection</em>.</p>
-                    <ul class="features">
-                        <li>Convert models without command-line parameters</li>
-                        <li>3D preview for <code>.OBJ</code> models with textures</li>
-                        <li>Solid, Wireframe &amp; Overlay modes + PNG export</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="meta">Windows 7–10 (x86/x64) • Portable • Freeware</div>
-                    <div class="actions">
-                        <a href="https://github.com/azesm904/HODOR-Visual/releases/download/v1.2.5.1/HODORVisual-v.1.2.5.1.x86-x64.-portable.zip" class="btn btn-primary">Download ZIP</a>
-                        <a href="https://github.com/azesm904/HODOR-Visual/releases/tag/v1.2.5.1" class="btn btn-secondary">GitHub</a>
-                    </div>
-                </div>
-            </article>
+    <main class="grid">
+      <!-- ==================== КАРТОЧКА 1: HODOR Visual ==================== -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h2>HODOR Visual</h2>
+            <span class="badge">v1.2.5.1</span>
+          </div>
+          <p>GUI wrapper and 3D model viewer for Gearbox Software's console utilities (<code>HODOR</code> &amp; <code>RODOH</code>) for <em>Homeworld Remastered Collection</em>.</p>
+          
+          <!-- Блок слайд-шоу: просто добавляй сюда теги <img> -->
+          <div class="slideshow">
+            <img src="images/HODORVisual/Preview10.png" alt="Render mode: Solid/Wireframe/Wireframe Overlay" class="slide-img active">
+            <!-- Раскомментируй строку ниже и укажи имя файла для второго слайда: -->
+            <img src="images/HODORVisual/Preview11.png" alt="Main menu items" class="slide-img">
+			<img src="images/HODORVisual/Preview12.png" alt="Custom old hod model" class="slide-img">
+			<img src="images/HODORVisual/Preview13.png" alt="Custom old hod model" class="slide-img">
+			<img src="images/HODORVisual/Preview14.png" alt="Model loaded from an .OBJ file" class="slide-img">
+          </div>
 
-            <!-- HCRush -->
-            <article class="card">
-                <div>
-                    <div class="card-header">
-                        <h2>HCRush</h2>
-                        <span class="badge">Utility</span>
-                    </div>
-                    <p>Image to Text Converter</p>
-                    <ul class="features">
-                        <li>A convenient application for quickly recognizing text from images—no internet connection required.</li>
-                        <li>Privacy guaranteed — your documents never leave your computer!</li>
-                        <li>Does not require .NET Framework installation and does not burden your system with background processes.</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="meta">Windows 8.1–10 x64</div>
-                    <div class="actions">
-                        <span class="btn btn-disabled">Release Coming Soon</span>
-                        <a href="https://github.com" class="btn btn-secondary">GitHub</a>
-                    </div>
-                </div>
-            </article>
+          <ul class="features">
+            <li>Convert models without command-line parameters</li>
+            <li>3D preview for <code>.OBJ</code> models with textures</li>
+            <li>Solid, Wireframe &amp; Overlay modes + PNG export</li>
+          </ul>
+        </div>
+        <div>
+          <div class="meta">Windows 7–10 (x86/x64) • Portable • Freeware</div>
+          <div class="actions">
+            <a href="https://github.com/azesm904/HODOR-Visual/releases/download/v1.2.5.1/HODORVisual-v.1.2.5.1.x86-x64.-portable.zip" class="btn btn-primary">Download ZIP</a>
+            <a href="https://github.com/azesm904/HODOR-Visual" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+      </article>
 
-            <!-- Traybox -->
-            <article class="card">
-                <div>
-                    <div class="card-header">
-                        <h2>Traybox</h2>
-                        <span class="badge">Desktop Tool</span>
-                    </div>
-                    <p>A compact utility for Windows that brings together a range of options for quick access directly from the system tray.</p>
-                    <ul class="features">
-                        <li>Network adapter management — enable or disable your network connection with a single click.</li>
-                        <li>Quick application launch — access frequently used programs from the system tray.</li>
-                        <li>Password manager — secure storage for your credentials (using AES — Advanced Encryption Standard — encryption).</li>
-                        <li>Offline OCR — select an area on your screen containing text to extract editable text, without requiring an internet connection.</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="meta">Windows 7–10 (x86/x64)</div>
-                    <div class="actions">
-                        <span class="btn btn-disabled">Release Coming Soon</span>
-                        <a href="https://github.com" class="btn btn-secondary">GitHub</a>
-                    </div>
-                </div>
-            </article>
+      <!-- ==================== КАРТОЧКА 2: HCRush ==================== -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h2>HCRush</h2>
+            <span class="badge">Utility</span>
+          </div>
+          <p>Image to Text Converter</p>
 
-            <!-- CalendarWgt3D -->
-            <article class="card">
-                <div>
-                    <div class="card-header">
-                        <h2>CalendarWgt3D</h2>
-                        <span class="badge">Desktop Widget</span>
-                    </div>
-                    <p>An interactive wall calendar widget for Windows.</p>
-                    <ul class="features">
-                        <li>Three months at a glance — previous, current, and next.</li>
-                        <li>Interactive 3D view.</li>
-                        <li>Weather display.</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="meta">Windows 7–10 (x86/x64)</div>
-                    <div class="actions">
-                        <span class="btn btn-disabled">Release Coming Soon</span>
-                        <a href="https://github.com" class="btn btn-secondary">GitHub</a>
-                    </div>
-                </div>
-            </article>
-        </main>
+          <!-- Слайд-шоу для HCRush (раскомментируй, когда появятся скриншоты): -->
+          <div class="slideshow">
+            <img src="images/HCRush/HCRush v.1.0.3.2-Copy-Paste.png" alt="Copy-Paste" class="slide-img active">
+            <img src="images/HCRush/HCRush v.1.0.3.2-Cut.png" alt="Capture a portion of the screen" class="slide-img">
+			<img src="images/HCRush/HCRush v.1.0.3.2-Drag-Drop.png" alt="Drag & Drop" class="slide-img">
+          </div>
 
-        <footer>
-            <p>© 2026 <a href="https://azesm904.webnode.ru/">azesm904</a></p>
-        </footer>
-    </div>
+          <ul class="features">
+            <li>A convenient application for quickly recognizing text from images—no internet connection required.</li>
+            <li>Privacy guaranteed — your documents never leave your computer!</li>
+			            <li>Does not require .NET Framework installation and does not burden your system with background processes.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="meta">Windows 8.1–10 x64</div>
+          <div class="actions">
+            <span class="btn btn-disabled">Release Coming Soon</span>
+            <a href="https://github.com" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== КАРТОЧКА 3: Traybox ==================== -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h2>Traybox</h2>
+            <span class="badge">Desktop Tool</span>
+          </div>
+          <p>A compact utility for Windows that brings together a range of options for quick access directly from the system tray.</p>
+
+          <!-- Слайд-шоу для Traybox (раскомментируй, когда появятся скриншоты): -->
+          <div class="slideshow">
+            <img src="images/Traybox/Preview10.png" alt="" class="slide-img active">
+            <img src="images/Traybox/Preview11.png" alt="" class="slide-img">
+			<img src="images/Traybox/Preview12.png" alt="" class="slide-img">
+			<img src="images/Traybox/Preview13.png" alt="" class="slide-img">
+			<img src="images/Traybox/Preview14.png" alt="" class="slide-img">
+          </div>
+          
+
+          <ul class="features">
+            <li>Network adapter management — enable or disable your network connection with a single click.</li>
+            <li>Quick application launch — access frequently used programs from the system tray.</li>
+            <li>Password manager — secure storage for your credentials (using AES — Advanced Encryption Standard — encryption).</li>
+            <li>Offline OCR — select an area on your screen containing text to extract editable text, without requiring an internet connection.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="meta">Windows 7–10 (x86/x64)</div>
+          <div class="actions">
+            <span class="btn btn-disabled">Release Coming Soon</span>
+            <a href="https://github.com" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== КАРТОЧКА 4: CalendarWgt3D ==================== -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h2>CalendarWgt3D</h2>
+            <span class="badge">Desktop Widget</span>
+          </div>
+          <p>An interactive wall calendar widget for Windows.</p>
+
+          <!-- Слайд-шоу для CalendarWgt3D (раскомментируй, когда появятся скриншоты): -->
+          <div class="slideshow">
+            <img src="images/CalendarWgt3D/Preview01.png" alt="" class="slide-img active">
+            <img src="images/CalendarWgt3D/Preview02.png" alt="" class="slide-img">
+			<img src="images/CalendarWgt3D/Preview03.png" alt="" class="slide-img">
+			<img src="images/CalendarWgt3D/Preview04.png" alt="" class="slide-img">
+			<img src="images/CalendarWgt3D/Preview05.png" alt="" class="slide-img">
+			<img src="images/CalendarWgt3D/Preview06.png" alt="" class="slide-img">
+          </div>
+
+          <ul class="features">
+            <li>Three months at a glance — previous, current, and next.</li>
+            <li>Interactive 3D view.</li>
+            <li>Weather display.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="meta">Windows 7–10 (x86/x64)</div>
+          <div class="actions">
+            <span class="btn btn-disabled">Release Coming Soon</span>
+            <a href="https://github.com" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>© 2026 <a href="https://azesm904.webnode.ru/">azesm904</a></p>
+    </footer>
+  </div>
+
+  <!-- Модальное окно лайтбокса для просмотра картинок на весь экран -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">❮</button>
+    <img src="" alt="Full size preview" id="lightboxImg">
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image">❯</button>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <script>
+    // =========================================
+    // 1. ЛОГИКА ЛАЙТБОКСА С ПЕРЕКЛЮЧЕНИЕМ СЛАЙДОВ И ПОДПИСЯМИ
+    // =========================================
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+
+    let activeSlideshowState = null;
+
+    function openLightbox(slideshowState) {
+      activeSlideshowState = slideshowState;
+      updateLightboxView();
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function updateLightboxView(direction = null) {
+      if (!activeSlideshowState) return;
+      const { slides, getIndex } = activeSlideshowState;
+      const idx = getIndex();
+      const currentImg = slides[idx];
+      const captionText = (currentImg.getAttribute('alt') || '').trim();
+
+      // Обновляем подпись в лайтбоксе (скрываем блок, если alt пустой)
+      if (captionText) {
+        lightboxCaption.textContent = captionText;
+        lightboxCaption.style.display = 'block';
+      } else {
+        lightboxCaption.style.display = 'none';
+      }
+
+      // Плавный микро-сдвиг при переключении в лайтбоксе
+      if (direction) {
+        lightboxImg.style.opacity = '0.3';
+        lightboxImg.style.transform = direction === 'next' ? 'translateX(25px)' : 'translateX(-25px)';
+        setTimeout(() => {
+          lightboxImg.src = currentImg.src;
+          lightboxImg.alt = captionText || 'Full size preview';
+          lightboxImg.style.opacity = '1';
+          lightboxImg.style.transform = 'translateX(0)';
+        }, 120);
+      } else {
+        lightboxImg.src = currentImg.src;
+        lightboxImg.alt = captionText || 'Full size preview';
+        lightboxImg.style.opacity = '1';
+        lightboxImg.style.transform = 'translateX(0)';
+      }
+
+      if (slides.length > 1) {
+        lightboxPrev.classList.remove('hidden');
+        lightboxNext.classList.remove('hidden');
+        lightboxCounter.style.display = 'block';
+        lightboxCounter.textContent = `${idx + 1} / ${slides.length}`;
+      } else {
+        lightboxPrev.classList.add('hidden');
+        lightboxNext.classList.add('hidden');
+        lightboxCounter.style.display = 'none';
+      }
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+      activeSlideshowState = null;
+    }
+
+    lightboxPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!activeSlideshowState) return;
+      activeSlideshowState.step(-1);
+      updateLightboxView('prev');
+    });
+
+    lightboxNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!activeSlideshowState) return;
+      activeSlideshowState.step(1);
+      updateLightboxView('next');
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && activeSlideshowState && activeSlideshowState.slides.length > 1) {
+        activeSlideshowState.step(-1);
+        updateLightboxView('prev');
+      }
+      if (e.key === 'ArrowRight' && activeSlideshowState && activeSlideshowState.slides.length > 1) {
+        activeSlideshowState.step(1);
+        updateLightboxView('next');
+      }
+    });
+
+    // =========================================
+    // 2. ИНИЦИАЛИЗАЦИЯ БЕСШОВНОГО СЛАЙД-ШОУ С ПОДПИСЯМИ
+    // =========================================
+    const AUTOPLAY_DELAY = 4000; // Интервал автопрокрутки (4 секунды)
+
+    document.querySelectorAll('.slideshow').forEach(slideshow => {
+      const originalSlides = Array.from(slideshow.querySelectorAll('.slide-img'));
+      if (originalSlides.length === 0) return;
+
+      const count = originalSlides.length;
+
+      // Создаем ленту .slides-track
+      const track = document.createElement('div');
+      track.className = 'slides-track';
+
+      // Создаем блок подписи под слайдом
+      const captionEl = document.createElement('div');
+      captionEl.className = 'slide-caption';
+
+      function updateCaption(realIdx) {
+        const text = (originalSlides[realIdx].getAttribute('alt') || '').trim();
+        captionEl.textContent = text;
+        captionEl.style.display = text ? 'block' : 'none';
+      }
+
+      function createSlideItem(imgElement) {
+        const item = document.createElement('div');
+        item.className = 'slide-item';
+        imgElement.addEventListener('click', () => openLightbox(state));
+        item.appendChild(imgElement);
+        return item;
+      }
+
+      // Если картинка одна — выводим её, подпись и выходим
+      if (count === 1) {
+        const state = { slides: originalSlides, getIndex: () => 0, step: () => {} };
+        track.appendChild(createSlideItem(originalSlides[0]));
+        slideshow.prepend(track);
+        updateCaption(0);
+        if (captionEl.textContent) slideshow.appendChild(captionEl);
+        return;
+      }
+
+      // 1. Клон ПОСЛЕДНЕГО слайда в начало
+      const lastClone = originalSlides[count - 1].cloneNode(true);
+      track.appendChild(createSlideItem(lastClone));
+
+      // 2. Все ОРИГИНАЛЬНЫЕ слайды
+      originalSlides.forEach((img) => {
+        track.appendChild(createSlideItem(img));
+      });
+
+      // 3. Клон ПЕРВОГО слайда в конец
+      const firstClone = originalSlides[0].cloneNode(true);
+      track.appendChild(createSlideItem(firstClone));
+
+      slideshow.prepend(track);
+
+      let trackIndex = 1;
+      let isTransitioning = false;
+      let autoplayTimer = null;
+      let isHovered = false;
+      let dots = [];
+
+      // Начальная позиция и подпись первого слайда
+      track.style.transition = 'none';
+      track.style.transform = `translateX(-${trackIndex * 100}%)`;
+      updateCaption(0);
+
+      function getRealIndex() {
+        if (trackIndex === 0) return count - 1;
+        if (trackIndex === count + 1) return 0;
+        return trackIndex - 1;
+      }
+
+      function updateUI() {
+        const activeReal = getRealIndex();
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeReal);
+        });
+        updateCaption(activeReal);
+      }
+
+      function moveToTrackIndex(newTrackIndex) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        trackIndex = newTrackIndex;
+
+        track.style.transition = '';
+        track.style.transform = `translateX(-${trackIndex * 100}%)`;
+        updateUI();
+      }
+
+      track.addEventListener('transitionend', () => {
+        isTransitioning = false;
+        if (trackIndex === 0) {
+          track.style.transition = 'none';
+          trackIndex = count;
+          track.style.transform = `translateX(-${trackIndex * 100}%)`;
+        } else if (trackIndex === count + 1) {
+          track.style.transition = 'none';
+          trackIndex = 1;
+          track.style.transform = `translateX(-${trackIndex * 100}%)`;
+        }
+      });
+
+      const state = {
+        slides: originalSlides,
+        getIndex: getRealIndex,
+        step: (delta) => {
+          moveToTrackIndex(trackIndex + delta);
+        }
+      };
+
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'slide-btn prev';
+      prevBtn.innerHTML = '❮';
+      prevBtn.setAttribute('aria-label', 'Previous slide');
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'slide-btn next';
+      nextBtn.innerHTML = '❯';
+      nextBtn.setAttribute('aria-label', 'Next slide');
+
+      const dotsContainer = document.createElement('div');
+      dotsContainer.className = 'slide-dots';
+
+      dots = originalSlides.map((_, idx) => {
+        const dot = document.createElement('span');
+        dot.className = idx === 0 ? 'dot active' : 'dot';
+        dot.addEventListener('click', () => {
+          if (isTransitioning) return;
+          moveToTrackIndex(idx + 1);
+          resetAutoplay();
+        });
+        dotsContainer.appendChild(dot);
+        return dot;
+      });
+
+      prevBtn.addEventListener('click', () => {
+        moveToTrackIndex(trackIndex - 1);
+        resetAutoplay();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        moveToTrackIndex(trackIndex + 1);
+        resetAutoplay();
+      });
+
+      function startAutoplay() {
+        stopAutoplay();
+        autoplayTimer = setInterval(() => {
+          if (!isHovered && !lightbox.classList.contains('open') && !document.hidden) {
+            moveToTrackIndex(trackIndex + 1);
+          }
+        }, AUTOPLAY_DELAY);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) clearInterval(autoplayTimer);
+      }
+
+      function resetAutoplay() {
+        startAutoplay();
+      }
+
+      slideshow.addEventListener('mouseenter', () => { isHovered = true; });
+      slideshow.addEventListener('mouseleave', () => { isHovered = false; });
+
+      let touchStartX = 0;
+      let touchEndX = 0;
+      slideshow.addEventListener('touchstart', (e) => {
+		touchStartX = e.changedTouches[0].screenX;
+		stopAutoplay();
+      }, { passive: true });
+      slideshow.addEventListener('touchend', (e) => {
+		touchEndX = e.changedTouches[0].screenX;
+		const diff = touchStartX - touchEndX;
+		if (Math.abs(diff) > 40) {
+			moveToTrackIndex(trackIndex + (diff > 0 ? 1 : -1));
+		}
+		startAutoplay();
+      }, { passive: true });
+	  
+      slideshow.appendChild(prevBtn);
+      slideshow.appendChild(nextBtn);
+      slideshow.appendChild(captionEl);
+      slideshow.appendChild(dotsContainer);
+      startAutoplay();
+    });
+  </script>
 </body>
 </html>
