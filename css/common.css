@@ -35,21 +35,195 @@ html, body {
 	flex-direction: column;
 }
 
-/* Компактная закрепленная шапка */
-header {
-	flex-shrink: 0;
+header.hero-slide {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	background-color: var(--bg);
+	background-image: 
+		radial-gradient(circle at 50% 40%, rgba(88, 166, 255, 0.08) 0%, transparent 60%),
+		linear-gradient(to right, rgba(48, 54, 61, 0.25) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(48, 54, 61, 0.25) 1px, transparent 1px);
+	background-size: 100% 100%, 36px 36px, 36px 36px;
+	background-position: center, center, center;
+	
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 32px;
 	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	padding-bottom: 14px;
-	margin-bottom: 16px;
-	border-bottom: 1px solid var(--border);
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(100%) scale(0.95);
+	transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+	will-change: transform, opacity;
 }
-header h1 { color: var(--title); font-size: 1.6rem; }
-header p { color: var(--muted); font-size: 0.95rem; }
 
-@media (max-width: 700px) {
-	header { flex-direction: column; gap: 4px; }
+header.hero-slide.is-prev {
+	opacity: 0;
+	transform: translateY(-35%) scale(0.92);
+}
+
+header.hero-slide.is-active {
+	opacity: 1;
+	pointer-events: auto;
+	transform: translateY(0) scale(1);
+	z-index: 2;
+}
+
+/* Слои параллакса внутри вводного слайда */
+header.hero-slide h1,
+header.hero-slide p,
+header.hero-slide .hero-cta {
+	transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header.hero-slide h1 {
+	color: var(--title);
+	font-size: clamp(2rem, 4vw, 3.2rem);
+	margin-bottom: 12px;
+	letter-spacing: -0.5px;
+}
+
+header.hero-slide p {
+	color: var(--muted);
+	font-size: clamp(1rem, 1.8vw, 1.25rem);
+	max-width: 600px;
+	margin-bottom: 32px;
+}
+
+header.hero-slide.is-prev h1 { transform: translateY(-30px); }
+header.hero-slide.is-prev p  { transform: translateY(-55px); }
+header.hero-slide.is-prev .hero-cta { transform: translateY(-80px); }
+
+header.hero-slide.is-active h1,
+header.hero-slide.is-active p,
+header.hero-slide.is-active .hero-cta {
+	transform: translateY(0);
+}
+
+/* Кнопка перехода к программам на первом слайде */
+.hero-cta {
+	background: var(--badge-bg);
+	color: var(--title);
+	border: 1px solid var(--border);
+	padding: 12px 24px;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	transition: border-color 0.2s, background 0.2s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-cta:hover {
+	border-color: #58a6ff;
+	background: #1f242c;
+}
+.hero-cta span {
+	color: #58a6ff;
+}
+.hero-terminal {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85rem;
+	color: #58a6ff;
+	background: rgba(56, 139, 253, 0.1);
+	border: 1px solid rgba(56, 139, 253, 0.3);
+	padding: 4px 12px;
+	border-radius: 20px;
+	margin-bottom: 18px;
+}
+.hero-terminal .cursor {
+	animation: blink 1.1s steps(2, start) infinite;
+}
+@keyframes blink {
+	to { visibility: hidden; }
+}
+
+/* =========================================
+   Z-БУФЕР И ИЗОМЕТРИЧЕСКИЙ ТЕССЕРАКТ В HERO
+   ========================================= */
+header.hero-slide {
+	overflow: hidden;
+}
+
+/* Поднимаем весь текст и кнопку на верхний слой Z-2 поверх тессеракта */
+header.hero-slide .hero-terminal,
+header.hero-slide h1,
+header.hero-slide p,
+header.hero-slide .hero-cta {
+	position: relative;
+	z-index: 2;
+}
+
+/* Слой Z-1: сам гиперкуб между сеткой и текстом */
+.hero-tesseract {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: clamp(320px, 52vh, 520px);
+	height: clamp(320px, 52vh, 520px);
+	transform: translate(-50%, -50%) scale(1);
+	z-index: 1;
+	pointer-events: none;
+	opacity: 0.75;
+	transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+/* Параллакс-сдвиг тессеракта при уходе со слайда (медленнее текста) */
+header.hero-slide.is-prev .hero-tesseract {
+	transform: translate(-50%, -62%) scale(0.92);
+	opacity: 0;
+}
+
+/* Тонкие статичные грани и перспектива */
+.tesseract-edges line,
+.tesseract-edges polyline,
+.tesseract-base {
+	fill: none;
+	stroke: rgba(88, 166, 255, 0.12);
+	stroke-width: 2.1;
+	stroke-linejoin: round;
+}
+
+/* Внешний бегущий луч (длинная дуга 220px, медленный цикл 14s) */
+.tesseract-pulse-outer {
+	fill: none;
+	stroke: rgba(88, 166, 255, 0.45);
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 220 764; /* 220 + 764 = 984 (pathLength) */
+	filter: drop-shadow(0 0 4px rgba(88, 166, 255, 0.35));
+	animation: traceOuter 14s linear infinite;
+}
+
+/* Внутренний бегущий луч (короткая дуга 95px, быстрее — 8.5s в обратную сторону) */
+.tesseract-pulse-inner {
+	fill: none;
+	stroke: rgba(63, 185, 80, 0.45); /* Лёгкий акцент в цвет кнопки Download */
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 95 433; /* 95 + 433 = 528 (pathLength) */
+	filter: drop-shadow(0 0 4px rgba(63, 185, 80, 0.3));
+	animation: traceInner 8.5s linear infinite;
+}
+
+@keyframes traceOuter {
+	from { stroke-dashoffset: 984; }
+	to   { stroke-dashoffset: 0; }
+}
+
+@keyframes traceInner {
+	from { stroke-dashoffset: 0; }
+	to   { stroke-dashoffset: 528; }
 }
 
 /* Сцена для карточек с эффектом перспективы */
@@ -61,6 +235,7 @@ header p { color: var(--muted); font-size: 0.95rem; }
 }
 
 /* Карточка программы как полноэкранный слайд */
+/* Аккуратный тёмный скроллбар внутри карточки, если контента много */
 .card {
 	position: absolute;
 	inset: 0;
@@ -80,6 +255,66 @@ header p { color: var(--muted); font-size: 0.95rem; }
 	transform: translateY(100%) scale(0.95);
 	transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, border-color 0.2s;
 	will-change: transform, opacity;
+	
+	scrollbar-width: thin;
+	scrollbar-color: var(--border) transparent;
+}
+.card::-webkit-scrollbar {
+	width: 6px;
+}
+.card::-webkit-scrollbar-thumb {
+	background-color: var(--border);
+	border-radius: 3px;
+}
+
+/* Обновлённая боковая панель навигации со счётчиком */
+.card-nav {
+	position: fixed;
+	right: 24px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	z-index: 100;
+	background: rgba(22, 27, 34, 0.85);
+	padding: 12px 8px;
+	border-radius: 20px;
+	border: 1px solid var(--border);
+	backdrop-filter: blur(6px);
+}
+
+/* Счётчик карточек (например, 1 / 4) */
+.card-nav-counter {
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--muted);
+	letter-spacing: 0.5px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid var(--border);
+	user-select: none;
+	white-space: nowrap;
+}
+
+/* Кнопка-стрелка вниз как подсказка, что дальше есть ещё карточки */
+.card-nav-next {
+	background: none;
+	border: none;
+	color: #58a6ff;
+	font-size: 0.85rem;
+	cursor: pointer;
+	padding-top: 4px;
+	line-height: 1;
+	transition: transform 0.2s, opacity 0.2s;
+}
+.card-nav-next:hover {
+	transform: translateY(2px);
+}
+.card-nav-next.is-end {
+	opacity: 0.25;
+	cursor: default;
+	transform: none;
 }
 
 .card.is-prev {
@@ -262,9 +497,9 @@ footer a { color: #58a6ff; text-decoration: none; }
 .slide-item {
 	flex: 0 0 100%;
 	width: 100%;
-	height: 34vh;
-	min-height: 220px;
-	max-height: 420px;
+	height: 42vh;
+	min-height: 250px;
+	max-height: 480px;
 	padding: 0 16px;
 	display: flex;
 	align-items: center;
