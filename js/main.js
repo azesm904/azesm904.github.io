@@ -299,25 +299,43 @@ document.querySelectorAll('.slideshow').forEach(slideshow => {
 // 3. ВЕРТИКАЛЬНОЕ ПАРАЛЛАКС-ПЕРЕКЛЮЧЕНИЕ КАРТОЧЕК
 // =========================================
 function initCardDeck() {
-	const cards = Array.from(document.querySelectorAll('.grid .card'));
-	if (cards.length === 0) return;
+	const grid = document.querySelector('.grid');
+	const header = document.querySelector('header');
+	const programCards = Array.from(document.querySelectorAll('.grid .card'));
+	
+	if (!grid || programCards.length === 0) return;
 
-	if (cards.length === 1) {
-		cards[0].classList.add('is-active');
-		return;
+	// Превращаем header в первый вводный слайд внутри .grid
+	const slides = [];
+	if (header) {
+		header.classList.add('hero-slide');
+		const ctaBtn = document.createElement('button');
+		ctaBtn.className = 'hero-cta';
+		ctaBtn.innerHTML = 'Explore Software <span>▼</span>';
+		ctaBtn.addEventListener('click', () => goToCard(1));
+		header.appendChild(ctaBtn);
+		grid.prepend(header);
+		slides.push(header);
 	}
+	slides.push(...programCards);
 
 	let currentIndex = 0;
 	let isAnimating = false;
 	const COOLDOWN = 650;
 
+	// Создаем боковую панель навигации со счётчиком
 	const nav = document.createElement('nav');
 	nav.className = 'card-nav';
 	nav.setAttribute('aria-label', 'Software navigation');
 
-	const navDots = cards.map((card, idx) => {
-		const h2 = card.querySelector('h2');
-		const title = h2 ? h2.textContent : `Slide ${idx + 1}`;
+	const counterEl = document.createElement('div');
+	counterEl.className = 'card-nav-counter';
+	counterEl.textContent = `1 / ${slides.length}`;
+	nav.appendChild(counterEl);
+
+	const navDots = slides.map((slide, idx) => {
+		const titleEl = slide.querySelector('h1, h2');
+		const title = titleEl ? titleEl.textContent : `Slide ${idx + 1}`;
 		const dot = document.createElement('button');
 		dot.className = 'card-nav-dot';
 		dot.title = title;
@@ -326,10 +344,19 @@ function initCardDeck() {
 		nav.appendChild(dot);
 		return dot;
 	});
+
+	const nextArrowBtn = document.createElement('button');
+	nextArrowBtn.className = 'card-nav-next';
+	nextArrowBtn.innerHTML = '▼';
+	nextArrowBtn.title = 'Next program';
+	nextArrowBtn.setAttribute('aria-label', 'Next program');
+	nextArrowBtn.addEventListener('click', () => goToCard(currentIndex + 1));
+	nav.appendChild(nextArrowBtn);
+
 	document.body.appendChild(nav);
 
 	function updateCards() {
-		cards.forEach((card, idx) => {
+		slides.forEach((card, idx) => {
 			card.classList.remove('is-prev', 'is-active', 'is-next');
 			if (idx === currentIndex) {
 				card.classList.add('is-active');
@@ -344,10 +371,14 @@ function initCardDeck() {
 		navDots.forEach((dot, idx) => {
 			dot.classList.toggle('active', idx === currentIndex);
 		});
+
+		// Обновляем счётчик и состояние стрелки
+		counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+		nextArrowBtn.classList.toggle('is-end', currentIndex === slides.length - 1);
 	}
 
 	function goToCard(nextIndex) {
-		if (isAnimating || nextIndex < 0 || nextIndex >= cards.length || nextIndex === currentIndex) {
+		if (isAnimating || nextIndex < 0 || nextIndex >= slides.length || nextIndex === currentIndex) {
 			return;
 		}
 		isAnimating = true;
@@ -361,7 +392,7 @@ function initCardDeck() {
 		if (lightbox && lightbox.classList.contains('open')) return;
 		if (Math.abs(e.deltaY) < 15) return;
 
-		const activeCard = cards[currentIndex];
+		const activeCard = slides[currentIndex]; // ------------------------
 		const atTop = activeCard.scrollTop <= 2;
 		const atBottom = (activeCard.scrollTop + activeCard.clientHeight) >= (activeCard.scrollHeight - 4);
 
@@ -399,7 +430,7 @@ function initCardDeck() {
 		const diffX = touchStartX - e.changedTouches[0].screenX;
 
 		if (Math.abs(diffY) > 50 && Math.abs(diffY) > Math.abs(diffX)) {
-			const activeCard = cards[currentIndex];
+			const activeCard = slides[currentIndex]; // --------------------
 			const atTop = activeCard.scrollTop <= 2;
 			const atBottom = (activeCard.scrollTop + activeCard.clientHeight) >= (activeCard.scrollHeight - 4);
 
@@ -416,5 +447,3 @@ if (document.readyState === 'loading') {
 } else {
 	initCardDeck();
 }
-
-
