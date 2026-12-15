@@ -292,9 +292,6 @@ document.querySelectorAll('.slideshow').forEach(slideshow => {
 	startAutoplay();
 });
 
-
-
-
 // =========================================
 // 3. ВЕРТИКАЛЬНОЕ ПАРАЛЛАКС-ПЕРЕКЛЮЧЕНИЕ КАРТОЧЕК
 // =========================================
@@ -314,6 +311,12 @@ function initCardDeck() {
 		ctaBtn.innerHTML = 'Explore Software <span>▼</span>';
 		ctaBtn.addEventListener('click', () => goToCard(1));
 		header.appendChild(ctaBtn);
+		
+		const supportNote = document.createElement('h5');
+		supportNote.className = 'card-note'; //'hero-support';
+		supportNote.innerHTML = 'For support or feedback, please contact us: <a href="https://azesm904.webnode.ru/kontakty/" target="_blank" rel="noopener noreferrer">Email: azesm904@gmail.com</a>';
+		header.appendChild(supportNote);
+		
 		grid.prepend(header);
 		slides.push(header);
 	}
@@ -392,7 +395,7 @@ function initCardDeck() {
 		if (lightbox && lightbox.classList.contains('open')) return;
 		if (Math.abs(e.deltaY) < 15) return;
 
-		const activeCard = slides[currentIndex]; // ------------------------
+		const activeCard = slides[currentIndex];
 		const atTop = activeCard.scrollTop <= 2;
 		const atBottom = (activeCard.scrollTop + activeCard.clientHeight) >= (activeCard.scrollHeight - 4);
 
@@ -430,12 +433,19 @@ function initCardDeck() {
 		const diffX = touchStartX - e.changedTouches[0].screenX;
 
 		if (Math.abs(diffY) > 50 && Math.abs(diffY) > Math.abs(diffX)) {
-			const activeCard = slides[currentIndex]; // --------------------
+			const activeCard = slides[currentIndex];
 			const atTop = activeCard.scrollTop <= 2;
 			const atBottom = (activeCard.scrollTop + activeCard.clientHeight) >= (activeCard.scrollHeight - 4);
 
 			if (diffY > 0 && atBottom) goToCard(currentIndex + 1);
-			if (diffY < 0 && atTop) goToCard(currentIndex - 1);
+			//if (diffY < 0 && atTop) goToCard(currentIndex - 1);
+			if (diffY < 0 && atTop) {
+				if (currentIndex === 0 && diffY < -110) {
+					location.reload(); // Обновляем страницу при уверенном свайпе вниз на первом слайде
+				} else {
+					goToCard(currentIndex - 1);
+				}
+			}
 		}
 	}, { passive: true });
 
