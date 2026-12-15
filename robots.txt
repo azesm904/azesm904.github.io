@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azesm904.github.io/sitemap.xml
