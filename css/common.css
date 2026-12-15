@@ -18,6 +18,7 @@
 html, body {
 	height: 100%;
 	overflow: hidden;
+	overscroll-behavior-y: auto;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	background-color: var(--bg);
 	color: var(--text);
@@ -29,6 +30,7 @@ html, body {
 	width: 100%; 
 	max-width: 1200px;
 	height: 100vh;
+	height: 100dvh; /* Подстраивается под видимую область без адресной строки */
 	margin: 0 auto;
 	padding: 20px 24px;
 	display: flex;
@@ -146,6 +148,53 @@ header.hero-slide.is-active .hero-cta {
 	to { visibility: hidden; }
 }
 
+header.hero-slide .card-note {
+  	position: absolute;
+	bottom: 12px;
+	z-index: 2;
+	margin-top: 20px;
+	font-size: 0.85rem;
+	font-weight: 400;
+	color: var(--muted);
+	transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+header.hero-slide .card-note a {
+	color: #1E90FF;
+	text-decoration: none;
+}
+header.hero-slide .card-note a:hover {
+	text-decoration: underline;
+}
+header.hero-slide.is-prev .card-note {
+	transform: translateY(-95px);
+}
+header.hero-slide.is-active .card-note {
+	transform: translateY(0);
+}
+header.hero-slide .hero-support {
+	position: relative;
+	z-index: 2;
+	margin-top: 20px;
+	font-size: 0.85rem;
+	font-weight: 400;
+	color: var(--muted);
+	transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+header.hero-slide .hero-support a {
+	color: #1E90FF;
+	text-decoration: none;
+}
+header.hero-slide .hero-support a:hover {
+	text-decoration: underline;
+}
+header.hero-slide.is-prev .hero-support {
+	transform: translateY(-95px);
+}
+header.hero-slide.is-active .hero-support {
+	transform: translateY(0);
+}
+
+/* ----------------------------------------- */
 /* =========================================
    Z-БУФЕР И ИЗОМЕТРИЧЕСКИЙ ТЕССЕРАКТ В HERO
    ========================================= */
@@ -225,6 +274,7 @@ header.hero-slide.is-prev .hero-tesseract {
 	from { stroke-dashoffset: 0; }
 	to   { stroke-dashoffset: 528; }
 }
+/* ----------------------------------------- */
 
 /* Сцена для карточек с эффектом перспективы */
 .grid {
